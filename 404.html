@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0c0c0c" />
+  <title>Page not found — Rayyah Fragrance</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #080808;
+      --text-primary: #f5f3ef;
+      --text-muted: rgba(245, 243, 239, 0.62);
+      --green: #6a9f7a;
+      --green-bright: #7fb892;
+      --border: rgba(106, 159, 122, 0.28);
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-body: "Montserrat", system-ui, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-weight: 300;
+      color: var(--text-primary);
+      background: var(--bg-deep);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ambient__glow {
+      position: absolute;
+      width: min(70vw, 480px);
+      height: min(70vw, 480px);
+      top: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.4;
+      background: radial-gradient(circle, rgba(106, 159, 122, 0.35) 0%, transparent 70%);
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .logo {
+      display: block;
+      width: min(80vw, 280px);
+      height: auto;
+      margin-bottom: 2.5rem;
+    }
+
+    .code {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 14vw, 6.5rem);
+      font-weight: 400;
+      line-height: 1;
+      color: var(--green-bright);
+      margin-bottom: 0.75rem;
+      opacity: 0.9;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 4vw, 2.25rem);
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      max-width: 42ch;
+      line-height: 1.7;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.95rem 1.6rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--green);
+      background: rgba(106, 159, 122, 0.12);
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__glow"></div>
+  </div>
+
+  <div class="page">
+    <a href="/">
+      <img
+        class="logo"
+        src="/assets/rayyah-logo-dark.png"
+        alt="Rayyah Fragrance"
+        width="1260"
+        height="751"
+      />
+    </a>
+    <p class="code" aria-hidden="true">404</p>
+    <h1>This scent has wandered off</h1>
+    <p>
+      The page you are looking for does not exist or may have moved.
+      Our boutique is still opening soon — head back to the welcome page.
+    </p>
+    <a class="btn" href="/">Return home</a>
+  </div>
+</body>
+</html>

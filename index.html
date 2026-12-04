@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rayyah Fragrance — An exquisite collection of perfumes and scents is arriving soon. Be the first to discover our world of fragrance." />
+  <meta name="theme-color" content="#0c0c0c" />
+  <meta property="og:title" content="Rayyah Fragrance — Coming Soon" />
+  <meta property="og:description" content="Luxury fragrances crafted with care. Our online boutique opens soon." />
+  <meta property="og:type" content="website" />
+  <title>Rayyah Fragrance — Coming Soon</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #080808;
+      --bg-elevated: #111111;
+      --text-primary: #f5f3ef;
+      --text-muted: rgba(245, 243, 239, 0.62);
+      --green: #6a9f7a;
+      --green-bright: #7fb892;
+      --green-dim: rgba(106, 159, 122, 0.18);
+      --border: rgba(106, 159, 122, 0.28);
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-body: "Montserrat", system-ui, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-weight: 300;
+      color: var(--text-primary);
+      background: var(--bg-deep);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+  .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient__glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.45;
+      animation: drift 22s ease-in-out infinite alternate;
+    }
+
+    .ambient__glow--1 {
+      width: min(70vw, 520px);
+      height: min(70vw, 520px);
+      top: -12%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(106, 159, 122, 0.35) 0%, transparent 70%);
+    }
+
+    .ambient__glow--2 {
+      width: 400px;
+      height: 400px;
+      bottom: -10%;
+      right: -8%;
+      background: radial-gradient(circle, rgba(106, 159, 122, 0.15) 0%, transparent 70%);
+      animation-delay: -8s;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      opacity: 0.04;
+      pointer-events: none;
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    @keyframes drift {
+      from { transform: translateX(-50%) translateY(0); }
+      to { transform: translateX(-48%) translateY(24px); }
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 5vw, 2.5rem);
+    }
+
+    .logo-wrap {
+      margin-top: clamp(0.5rem, 3vh, 2rem);
+      margin-bottom: clamp(2rem, 5vh, 3.5rem);
+      animation: fadeUp 1s ease-out both;
+    }
+
+    .logo {
+      display: block;
+      width: min(92vw, 420px);
+      height: auto;
+      filter: drop-shadow(0 8px 32px rgba(0, 0, 0, 0.45));
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 640px;
+      width: 100%;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--green-bright);
+      background: var(--green-dim);
+      margin-bottom: 1.75rem;
+      animation: fadeUp 1s ease-out 0.1s both;
+    }
+
+    .badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green-bright);
+      box-shadow: 0 0 10px var(--green-bright);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5.5vw, 3rem);
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.25rem;
+      animation: fadeUp 1s ease-out 0.2s both;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--green-bright);
+    }
+
+    .lead {
+      font-size: clamp(0.9rem, 2.2vw, 1.05rem);
+      line-height: 1.75;
+      color: var(--text-muted);
+      max-width: 52ch;
+      margin: 0 auto 2.75rem;
+      animation: fadeUp 1s ease-out 0.3s both;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      width: min(280px, 80%);
+      margin-bottom: 2.5rem;
+      animation: fadeUp 1s ease-out 0.35s both;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    .divider span {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
+    .notify {
+      width: 100%;
+      max-width: 440px;
+      animation: fadeUp 1s ease-out 0.45s both;
+    }
+
+    .notify__label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .notify__form {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .notify__form:focus-within {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px var(--green-dim);
+    }
+
+    .notify__input {
+      flex: 1;
+      min-width: 0;
+      padding: 1rem 1.15rem;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 400;
+      outline: none;
+    }
+
+    .notify__input::placeholder {
+      color: rgba(245, 243, 239, 0.35);
+    }
+
+    .notify__btn {
+      padding: 1rem 1.35rem;
+      border: none;
+      background: var(--green);
+      color: var(--bg-deep);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .notify__btn:hover {
+      background: var(--green-bright);
+    }
+
+    .notify__btn:active {
+      transform: scale(0.98);
+    }
+
+    .notify__message {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--green-bright);
+      min-height: 1.25rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .notify__message.is-visible {
+      opacity: 1;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(1rem, 3vw, 2rem);
+      width: 100%;
+      max-width: 720px;
+      margin-top: clamp(2.5rem, 6vh, 4rem);
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      animation: fadeUp 1s ease-out 0.55s both;
+    }
+
+    @media (max-width: 600px) {
+      .features {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        text-align: center;
+      }
+    }
+
+    .feature__title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      color: var(--text-primary);
+    }
+
+    .feature__text {
+      font-size: 0.78rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    footer {
+      margin-top: auto;
+      padding-top: clamp(2.5rem, 6vh, 4rem);
+      text-align: center;
+      animation: fadeUp 1s ease-out 0.65s both;
+    }
+
+    .footer__copy {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: rgba(245, 243, 239, 0.38);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__glow ambient__glow--1"></div>
+    <div class="ambient__glow ambient__glow--2"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="logo-wrap">
+      <img
+        class="logo"
+        src="assets/rayyah-logo-dark.png"
+        alt="Rayyah Fragrance"
+        width="2790"
+        height="1665"
+        fetchpriority="high"
+      />
+    </header>
+
+    <main>
+      <p class="badge">Boutique opening soon</p>
+
+      <h1>A new chapter in <em>fine fragrance</em></h1>
+
+      <p class="lead">
+        Rayyah Fragrance is crafting a curated collection of perfumes and scents
+        for those who appreciate elegance, longevity, and artistry. Our e-commerce
+        experience is on its way — register below to be notified at launch.
+      </p>
+
+      <div class="divider" aria-hidden="true">
+        <span>Rayyah</span>
+      </div>
+
+      <section class="notify" aria-labelledby="notify-heading">
+        <span id="notify-heading" class="notify__label">Early access</span>
+        <form class="notify__form" id="notify-form" novalidate>
+          <label for="email" class="visually-hidden">Email address</label>
+          <input
+            class="notify__input"
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Your email address"
+            autocomplete="email"
+            required
+          />
+          <button class="notify__btn" type="submit">Notify me</button>
+        </form>
+        <p class="notify__message" id="notify-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <div class="features">
+        <article>
+          <h2 class="feature__title">Curated</h2>
+          <p class="feature__text">Handpicked scents chosen for character, quality, and lasting impression.</p>
+        </article>
+        <article>
+          <h2 class="feature__title">Authentic</h2>
+          <p class="feature__text">Genuine products and transparent sourcing you can trust.</p>
+        </article>
+        <article>
+          <h2 class="feature__title">Delivered</h2>
+          <p class="feature__text">Careful packaging and reliable shipping, straight to your door.</p>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <p class="footer__copy">&copy; <span id="year"></span> Rayyah Fragrance. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <style>
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const form = document.getElementById("notify-form");
+    const message = document.getElementById("notify-message");
+    const input = document.getElementById("email");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const email = input.value.trim();
+      if (!email || !input.checkValidity()) {
+        message.textContent = "Please enter a valid email address.";
+        message.classList.add("is-visible");
+        input.focus();
+        return;
+      }
+      message.textContent =
+        "Thank you. We will notify you when Rayyah Fragrance launches.";
+      message.classList.add("is-visible");
+      form.reset();
+    });
+  </script>
+</body>
+</html>
